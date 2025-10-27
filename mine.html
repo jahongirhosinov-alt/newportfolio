@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katta CSS Demo</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar container">
+        <div class="brand">🌌 MyBrand</div>
+        <nav class="navlinks">
+            <a href="#">Bosh sahifa</a>
+            <a href="#">Xizmatlar</a>
+            <a href="#">Portfolio</a>
+            <a href="#">Kontakt</a>
+        </nav>
+        <div class="hamburger">☰</div>
+    </header>
+
+    <!-- Hero section -->
+    <section class="hero container">
+        <div>
+            <h1>Katta CSS UI Kutubxona</h1>
+            <p class="lead">Bu yerda card, button, form, modal, toast va yana ko‘p elementlar bor.</p>
+            <div class="mt-2">
+                <a href="#" class="btn">🚀 Boshlash</a>
+                <a href="#" class="btn ghost">Ko‘proq bilish</a>
+            </div>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Card misol</h3>
+            <p>Bu card CSS bilan chiroyli bezatilgan.</p>
+            <div class="progress mt-2"><i style="width:70%"></i></div>
+        </div>
+    </section>
+
+    <!-- Cards gallery -->
+    <section class="container mt-3">
+        <h2>Galereya</h2>
+        <div class="gallery mt-2">
+            <div class="tile"><img src="https://picsum.photos/400/250?1" alt="" width="100%" /></div>
+            <div class="tile"><img src="https://picsum.photos/400/250?2" alt="" width="100%" /></div>
+            <div class="tile"><img src="https://picsum.photos/400/250?3" alt="" width="100%" /></div>
+            <div class="tile"><img src="https://picsum.photos/400/250?4" alt="" width="100%" /></div>
+        </div>
+    </section>
+
+    <!-- Form -->
+    <section class="container mt-3">
+        <h2>Kontakt formasi</h2>
+        <form class="mt-2">
+            <div class="form-row">
+                <div>
+                    <label class="label">Ism</label>
+                    <input type="text" class="input" placeholder="Ismingiz" />
+                </div>
+                <div>
+                    <label class="label">Email</label>
+                    <input type="email" class="input" placeholder="you@example.com" />
+                </div>
+            </div>
+            <label class="label mt-2">Xabar</label>
+            <textarea rows="4" class="input" placeholder="Xabar yozing..."></textarea>
+            <button type="submit" class="btn mt-2">📩 Yuborish</button>
+        </form>
+    </section>
+
+    <!-- Timeline -->
+    <section class="container mt-3">
+        <h2>Timeline</h2>
+        <div class="timeline mt-2">
+            <div class="timeline-item"><b>2023</b> – Loyihaning boshlanishi</div>
+            <div class="timeline-item"><b>2024</b> – Birinchi versiya</div>
+            <div class="timeline-item"><b>2025</b> – To‘liq CSS toolkit</div>
+        </div>
+    </section>
+
+    <!-- Modal (demo) -->
+    <div class="modal-overlay hidden" id="demoModal">
+        <div class="modal">
+            <h3>Modal Oyna</h3>
+            <p>Bu modal CSS bilan chiqdi ✨</p>
+            <button class="btn mt-2" onclick="closeModal()">Yopish</button>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer container">
+        <span>© 2025 MyBrand</span>
+        <span class="text-muted">CSS toolkit demo</span>
+    </footer>
+
+    <!-- JavaScript (modal & toast demo uchun) -->
+    <script>
+        // modal
+        function openModal() {
+            document.getElementById('demoModal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('demoModal').classList.add('hidden');
+        }
+
+        // toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const el = document.createElement('div');
+            el.className = 'item';
+            el.textContent = msg;
+            toast.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        // demo
+        setTimeout(() => showToast("👋 Salom, CSS ishlayapti!"), 1000);
+        setTimeout(() => openModal(), 3000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: white;
+    display: flex;
+}
+
+.container {
+    position: fixed;
+    background-color: #040B14;
+    display: flex;
+
+}
+
+.container .name {
+    color: white;
+    margin-left: 70px;
+    margin-top: 20px;
+
+
+}
+
+.container .profil img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    margin-left: 90px;
+    margin-top: 40px;
+    border: 10px solid rgb(70, 69, 69);
+}
+
+.saidbar {
+    display: flexbox;
+    flex-direction: column;
+    height: 100vh;
+    width: 300px;
+
+}
+
+.saidbar .icons {
+    font-size: 20px;
+    margin-left: 45px;
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+
+}
+
+.saidbar .icons .border:hover {
+    background-color: rgb(64, 118, 190);
+}
+
+
+
+.saidbar .icons .border {
+
+    height: 40px;
+    width: 40px;
+    background-color: rgb(42, 42, 42);
+    border-radius: 50%;
+}
+
+.saidbar .icons .border i {
+    display: flex;
+    padding: 10px;
+
+}
+
+.container .profil {
+    display: flex;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: #149DDD;
+}
+
+
+.menu a {
+    text-decoration: none;
+    font-size: 20px;
+    color: rgb(174, 167, 167);
+    margin-left: 25px;
+    width: 260px;
+    border-radius: 9px;
+}
+
+.saidbar .menu i {
+    padding-right: 8px;
+}
+
+.menu a:hover {
+    background-color: #1e293b;
+    color: #38bdf8;
+}
+
+.about-section {
+    margin-left: 300px;
+    background-size: cover;
+    font-size: 15px;
+    margin-top: 15px;
+    width: 90%;
+    height: 930px;
+    background-image: url(/Img/hero-bg.jpg);
+}
+
+.about1 {
+    font-size: 10px;
+    margin-left: 600px;
+    margin-top: 100px;
+}
+
+.about2 {
+    font-size: 10px;
+    margin-left: 900px;
+    margin-top: -54px;
+}

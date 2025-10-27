@@ -1,0 +1,937 @@
+/* =========================
+   KATTAROQ ZAMONAVIY CSS
+   (Izohlar: Oʻzbek tilida)
+   ========================= */
+
+/* ---------- 1. Root variables (tema uchun) ---------- */
+:root {
+    /* ranglar */
+    --bg: #0f1724;
+    /* asosiy fon (kechki) */
+    --card: #0b1016;
+    --muted: #98a0b3;
+    --text: #e6eef8;
+    --accent: #3b82f6;
+    /* asosiy accent (ko'k) */
+    --accent-2: #7c3aed;
+    /* ikkinchi accent (magenta) */
+    --success: #10b981;
+    --danger: #ef4444;
+    --glass: rgba(255, 255, 255, 0.04);
+
+    /* o'lchamlar */
+    --max-width: 1200px;
+    --container-pad: 1.25rem;
+
+    /* typografiya */
+    --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+
+    /* radius & shadow */
+    --radius-sm: 6px;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 4px 12px rgba(2, 6, 23, 0.6);
+    --shadow-lg: 0 20px 50px rgba(2, 6, 23, 0.75);
+
+    /* transition */
+    --ease: cubic-bezier(.2, .9, .3, 1);
+    --speed: 220ms;
+}
+
+/* Dark/light theme example */
+[data-theme="light"] {
+    --bg: #f6f9fc;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --text: #0b1220;
+    --accent: #2563eb;
+    --accent-2: #a855f7;
+    --glass: rgba(11, 18, 32, 0.03);
+    --shadow-sm: 0 6px 18px rgba(9, 12, 20, 0.06);
+    --shadow-lg: 0 30px 80px rgba(9, 12, 20, 0.08);
+}
+
+/* ---------- 2. CSS Reset & box-sizing ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, var(--bg), rgba(0, 0, 0, 0.02));
+    color: var(--text);
+    line-height: 1.45;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Accessible focus outline */
+:focus {
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: 3px;
+    transition: outline var(--speed) var(--ease);
+}
+
+/* ---------- 3. Layout helpers ---------- */
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-pad);
+    padding-right: var(--container-pad);
+}
+
+/* Grid system - simple */
+.row {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(12, 1fr);
+}
+
+.col-1 {
+    grid-column: span 1;
+}
+
+.col-2 {
+    grid-column: span 2;
+}
+
+.col-3 {
+    grid-column: span 3;
+}
+
+.col-4 {
+    grid-column: span 4;
+}
+
+.col-6 {
+    grid-column: span 6;
+}
+
+.col-12 {
+    grid-column: span 12;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+    .row {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .col-12 {
+        grid-column: span 6;
+    }
+
+    .col-6 {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 600px) {
+    .row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .col-12,
+    .col-6,
+    .col-4 {
+        grid-column: span 2;
+    }
+}
+
+/* Flex helpers */
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.jc-between {
+    justify-content: space-between;
+}
+
+.jc-center {
+    justify-content: center;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Spacing utilities */
+.mt-1 {
+    margin-top: .25rem;
+}
+
+.mt-2 {
+    margin-top: .5rem;
+}
+
+.mt-3 {
+    margin-top: 1rem;
+}
+
+.mb-1 {
+    margin-bottom: .25rem;
+}
+
+.mb-2 {
+    margin-bottom: .5rem;
+}
+
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+.p-1 {
+    padding: .5rem;
+}
+
+.p-2 {
+    padding: .75rem;
+}
+
+.p-3 {
+    padding: 1.25rem;
+}
+
+/* ---------- 4. Typography ---------- */
+h1,
+h2,
+h3,
+h4 {
+    margin: 0 0 .5rem 0;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+}
+
+h2 {
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+}
+
+h3 {
+    font-size: 1.1rem;
+}
+
+p {
+    margin: 0 0 0.85rem 0;
+    color: var(--muted);
+}
+
+/* lead text */
+.lead {
+    font-size: 1.05rem;
+    color: color-mix(in srgb, var(--text) 80%, transparent);
+}
+
+/* monospace code */
+code,
+pre {
+    font-family: var(--font-mono);
+    background: rgba(255, 255, 255, 0.02);
+    padding: .2rem .45rem;
+    border-radius: 6px;
+    color: var(--text);
+}
+
+/* ---------- 5. Navbar / Header ---------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .6rem 1rem;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(6px);
+}
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+.navbar .navlinks {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+}
+
+.navbar a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: .45rem .6rem;
+    border-radius: 8px;
+    transition: all var(--speed) var(--ease);
+}
+
+.navbar a:hover {
+    color: var(--text);
+    background: var(--glass);
+    transform: translateY(-1px);
+}
+
+/* hamburger for small screens */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    padding: .4rem;
+    border-radius: 8px;
+}
+
+@media (max-width:700px) {
+    .navbar .navlinks {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
+
+/* ---------- 6. Hero ---------- */
+.hero {
+    padding: 3.5rem 0;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 2rem;
+    align-items: center;
+}
+
+@media (max-width:1000px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hero .card {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ---------- 7. Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .6rem 1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+    box-shadow: var(--shadow-sm);
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent-2) 40%, var(--accent)));
+    color: white;
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: none;
+}
+
+.btn.small {
+    padding: .35rem .6rem;
+    font-size: .9rem;
+    border-radius: 8px;
+}
+
+.btn.round {
+    border-radius: 999px;
+    padding: .5rem .75rem;
+}
+
+/* Accent variations */
+.btn.success {
+    background: linear-gradient(90deg, var(--success), color-mix(in srgb, var(--success) 60%, white));
+}
+
+.btn.danger {
+    background: linear-gradient(90deg, var(--danger), color-mix(in srgb, var(--danger) 60%, white));
+}
+
+/* ---------- 8. Cards ---------- */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .75rem;
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* media inside card */
+.card .media {
+    width: 100%;
+    height: 160px;
+    border-radius: calc(var(--radius) - 6px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.05));
+    display: block;
+    overflow: hidden;
+}
+
+/* ---------- 9. Forms ---------- */
+.input,
+textarea,
+select {
+    width: 100%;
+    padding: .65rem .75rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    color: var(--text);
+    font-size: .95rem;
+    transition: box-shadow var(--speed) var(--ease), transform var(--speed) var(--ease);
+}
+
+.input:focus,
+textarea:focus,
+select:focus {
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 18%, transparent);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+}
+
+@media (max-width:750px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* form labels */
+.label {
+    display: block;
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: .35rem;
+}
+
+/* Checkbox & toggle */
+.switch {
+    width: 48px;
+    height: 28px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.switch .knob {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    transition: left 180ms var(--ease);
+}
+
+.switch[data-on="true"] {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.switch[data-on="true"] .knob {
+    left: 24px;
+}
+
+/* ---------- 10. Badges, chips, avatars ---------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .2rem .5rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+}
+
+.badge.accent {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: white;
+}
+
+/* avatar */
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-block;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.04));
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- 11. Lists & Tables ---------- */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .5rem;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: .75rem;
+    background: transparent;
+}
+
+.table th,
+.table td {
+    text-align: left;
+    padding: .65rem .8rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+}
+
+.table th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.table tr:hover td {
+    background: rgba(255, 255, 255, 0.01);
+}
+
+/* ---------- 12. Modal & overlay ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+}
+
+.modal {
+    width: 100%;
+    max-width: 720px;
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-lg);
+    transform-origin: center center;
+    animation: modal-in 260ms var(--ease) both;
+}
+
+@keyframes modal-in {
+    from {
+        transform: translateY(12px) scale(.98);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ---------- 13. Toast notifications ---------- */
+.toast {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 99999;
+    display: grid;
+    gap: .5rem;
+}
+
+.toast .item {
+    min-width: 260px;
+    padding: .7rem .9rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+}
+
+/* ---------- 14. Tooltip (pure CSS) ---------- */
+.tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: default;
+}
+
+.tooltip[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: .45rem .6rem;
+    border-radius: 8px;
+    font-size: .82rem;
+    white-space: nowrap;
+    z-index: 10000;
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.5);
+}
+
+/* ---------- 15. Cards gallery & masonry-like grid ---------- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+/* tile hover */
+.tile {
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.03));
+    transition: transform .28s var(--ease), box-shadow .28s var(--ease);
+}
+
+.tile:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ---------- 16. Fancy animated progress / loaders ---------- */
+.loader {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    background: conic-gradient(var(--accent), color-mix(in srgb, var(--accent-2) 30%, var(--accent)), transparent 60%);
+    animation: spin 1.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- 17. CSS Animations utility classes ---------- */
+.fade-in {
+    animation: fadeIn .45s var(--ease) both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.slide-left {
+    animation: slideLeft .5s var(--ease) both;
+}
+
+@keyframes slideLeft {
+    from {
+        transform: translateX(12px);
+        opacity: 0
+    }
+
+    to {
+        transform: none;
+        opacity: 1
+    }
+}
+
+/* ---------- 18. Cards with progress / charts placeholder ---------- */
+.progress {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress>i {
+    display: block;
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* ---------- 19. Footer ---------- */
+.footer {
+    padding: 2rem 0;
+    margin-top: 2rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media (max-width:700px) {
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ---------- 20. Dark/glass effects & background utilities ---------- */
+.glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 21. Utilities: text color, hide, responsive ---------- */
+.text-muted {
+    color: var(--muted) !important;
+}
+
+.text-accent {
+    color: var(--accent) !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.show {
+    display: block !important;
+}
+
+/* ---------- 22. Accessibility helpers ---------- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ---------- 23. Fancy elements: timeline ---------- */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 1rem 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--accent-2));
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.25rem;
+    padding-left: 1rem;
+}
+
+.timeline-item::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--accent);
+    position: absolute;
+    left: -2px;
+    top: 4px;
+}
+
+/* ---------- 24. Dropdowns ---------- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown .menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 200px;
+    background: var(--card);
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    padding: .5rem;
+    transform-origin: top right;
+    animation: dropdown-in .18s var(--ease) both;
+}
+
+@keyframes dropdown-in {
+    from {
+        transform: translateY(-6px) scale(.98);
+        opacity: 0
+    }
+
+    to {
+        transform: none;
+        opacity: 1
+    }
+}
+
+/* ---------- 25. Cards: pricing example ---------- */
+.pricing {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width:1000px) {
+    .pricing {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pricing .plan {
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* ---------- 26. Utilities for text overflow & clamp ---------- */
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ---------- 27. Print-friendly ---------- */
+@media print {
+
+    .navbar,
+    .btn,
+    .toast,
+    .modal-overlay {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+}
+
+/* ---------- 28. Example component: chat bubble ---------- */
+.chat {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-end;
+}
+
+.chat .bubble {
+    max-width: 72%;
+    padding: .7rem .9rem;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    box-shadow: var(--shadow-sm);
+}
+
+.chat .bubble.me {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, white), var(--accent-2));
+    color: #fff;
+    margin-left: auto;
+}
+
+/* ---------- 29. Fancy gradients for backgrounds ---------- */
+.bg-diagonal {
+    background: conic-gradient(from 180deg at 50% 50%, rgba(59, 130, 246, 0.12), rgba(124, 58, 237, 0.08));
+}
+
+/* ---------- 30. Final tweaks & small helpers ---------- */
+.small {
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.kicker {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    color: var(--muted);
+}
+
+/* ====== END: Big CSS toolkit ====== */
+
+/* --- QISQACHA QO'LLANMA (O'zbekcha) ---
+    - .container bilan sahifani o'ralang.
+    - .row va .col-* orqali grid tartiblash.
+    - .card, .btn, .input kabi komponentlarni olib, HTML ichida o'zingizga moslashtiring.
+    - Tema o'zgartirish: <html data-theme="light"> hamda data-theme ni olib tashlab dark holatda bo'ladi.
+    - Xohlasangiz men buni HTML namuna bilan bog'lab beraman yoki ranglarni (accent) sizning brendinga moslab o'zgartiraman.
+  */
